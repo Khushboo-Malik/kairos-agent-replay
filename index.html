@@ -793,7 +793,8 @@
       function moveCursorTo(el, fx = 0.72, fy = 0.55) {
         const sRect = stage.getBoundingClientRect();
         const eRect = el.getBoundingClientRect();
-        const x = eRect.left - sRect.left + eRect.width * fx;
+        const rawX = eRect.left - sRect.left + eRect.width * fx;
+        const x = Math.min(rawX, Math.max(12, sRect.width - 132));
         const y = eRect.top - sRect.top + eRect.height * fy;
         cursor.style.opacity = "1";
         cursor.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
